@@ -1,0 +1,26 @@
+{
+  "name": "@codeaustral-oss/ai-video-prompt-director",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Structured AI video storyboard and camera/lens/lighting prompt compiler for Veo 3, Sora 2, Kling, Runway Gen-4, and Wan.",
+  "main": "calc.mjs",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "ai-video",
+    "veo",
+    "sora",
+    "kling",
+    "runway",
+    "storyboard",
+    "prompt-engineering",
+    "filmmaking"
+  ],
+  "license": "MIT",
+  "homepage": "https://codeaustral-oss.github.io/ai-video-prompt-director/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeaustral-oss/ai-video-prompt-director.git"
+  }
+}

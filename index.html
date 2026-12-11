@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Video Prompt Director — Storyboard & Camera Compiler (Veo, Sora, Kling, Runway)</title>
+  <meta name="description" content="Free open-source AI video prompt compiler and multi-shot storyboard builder with camera move, focal length, lighting, and audio cues for Veo 3, Sora 2, Kling, Runway Gen-4, and Wan." />
+  <link rel="canonical" href="https://codeaustral-oss.github.io/ai-video-prompt-director/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Video Prompt Director — Storyboard & Camera Compiler (Veo, Sora, Kling, Runway)" />
+  <meta property="og:description" content="Free open-source AI video prompt compiler and multi-shot storyboard builder with camera move, focal length, lighting, and audio cues for Veo 3, Sora 2, Kling, Runway Gen-4, and Wan." />
+  <meta property="og:url" content="https://codeaustral-oss.github.io/ai-video-prompt-director/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Video Prompt Director — Storyboard & Camera Compiler (Veo, Sora, Kling, Runway)" />
+  <meta name="twitter:description" content="Free open-source AI video prompt compiler and multi-shot storyboard builder with camera move, focal length, lighting, and audio cues for Veo 3, Sora 2, Kling, Runway Gen-4, and Wan." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI Video Prompt Director — Storyboard & Camera Compiler (Veo, Sora, Kling, Runway)", "description": "Free open-source AI video prompt compiler and multi-shot storyboard builder with camera move, focal length, lighting, and audio cues for Veo 3, Sora 2, Kling, Runway Gen-4, and Wan.", "url": "https://codeaustral-oss.github.io/ai-video-prompt-director/", "codeRepository": "https://github.com/codeaustral-oss/ai-video-prompt-director", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CodeAustral", "url": "https://codeaustral.com/", "sameAs": ["https://kublaro.com/", "https://github.com/codeaustral-oss"]}}</script>
+  <style>
+    :root { --bg:#0b0d11; --panel:#141821; --ink:#f1f5f9; --muted:#94a3b8; --line:#242c3c; --amber:#f59e0b; --cyan:#38bdf8; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:system-ui,-apple-system,Segoe UI,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.55 var(--sans); background:var(--bg); color:var(--ink); }
+    main { max-width:1120px; margin:0 auto; padding:32px 20px 72px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:24px; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.03em; margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0; max-width:68ch; }
+    .tag { font:700 12px var(--mono); color:var(--amber); border:1px solid rgba(245,158,11,0.35); padding:4px 10px; border-radius:99px; }
+    .grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:18px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+    .fields { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .full { grid-column:1 / -1; }
+    label { display:block; font:700 11px var(--mono); text-transform:uppercase; letter-spacing:0.07em; color:var(--cyan); margin-bottom:5px; }
+    input, select, textarea { width:100%; background:#0b0d11; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:14px var(--sans); }
+    textarea { min-height:66px; resize:vertical; }
+    .out { background:#07090d; border:1px solid var(--line); border-radius:10px; padding:16px; font:13px/1.6 var(--mono); color:#e2e8f0; white-space:pre-wrap; }
+    .btnrow { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    button { background:var(--amber); color:#0b0d11; border:0; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; }
+    button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+    .shots { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+    .shot { background:#0b0d11; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13px; }
+    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--cyan); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>AI Video Prompt Director</h1>
+      <p class="sub">Compile camera movement, lens optics, lighting, and sound cues into repeatable prompts &amp; multi-shot storyboards for Veo 3, Sora 2, Kling 2.0, Runway Gen-4, and Wan 2.1.</p>
+    </div>
+    <span class="tag">24FPS · DIRECTOR HUD</span>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="fields">
+        <div><label for="model">Target Model</label><select id="model"><option value="veo3">Google Veo 3 (8s + Audio)</option><option value="sora2">OpenAI Sora 2 (15s + Audio)</option><option value="kling2">Kling 2.0 (10s)</option><option value="runway4">Runway Gen-4 (10s)</option><option value="wan21">Wan 2.1 Open (5s)</option></select></div>
+        <div><label for="aspect">Aspect Ratio</label><select id="aspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option></select></div>
+        <div><label for="shotType">Framing</label><select id="shotType"><option>Medium close-up</option><option>Wide establishing shot</option><option>Macro product detail</option><option>Over-the-shoulder</option><option>Low-angle hero shot</option></select></div>
+        <div><label for="cameraMove">Camera Move</label><select id="cameraMove"><option>slow dolly push-in</option><option>smooth 180-degree orbital arc</option><option>locked tripod static frame</option><option>handheld tracking follow</option><option>top-down overhead glide</option></select></div>
+        <div><label for="lens">Lens</label><select id="lens"><option>50mm anamorphic</option><option>35mm cinema prime</option><option>85mm portrait telephoto</option><option>24mm wide-angle</option><option>100mm macro</option></select></div>
+        <div><label for="durationSec">Duration (sec)</label><input type="number" id="durationSec" value="6" min="2" max="15" /></div>
+        <div class="full"><label for="subject">Subject</label><input type="text" id="subject" value="ceramic espresso cup on a dark slate counter in a sunlit minimalist cafe" /></div>
+        <div class="full"><label for="action">Subject Motion</label><textarea id="action">velvety crema swirls as freshly pulled espresso pours in crisp slow motion</textarea></div>
+        <div class="full"><label for="lighting">Lighting &amp; Color</label><input type="text" id="lighting" value="warm golden-hour side key light, subtle rim highlight, natural film grain" /></div>
+        <div class="full"><label for="audio">Sound Design (Veo / Sora)</label><input type="text" id="audio" value="soft espresso extraction hiss, warm porcelain clink, faint cafe ambience" /></div>
+      </div>
+      <div class="btnrow">
+        <button id="addShot" type="button">+ Add to Storyboard</button>
+        <button class="ghost" id="copyPrompt" type="button">Copy Prompt</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <label>Compiled Prompt (<span id="metaInfo">6s · 16:9</span>)</label>
+      <div class="out" id="compiledOut"></div>
+      <div class="btnrow">
+        <button class="ghost" id="copyMd" type="button">Copy Storyboard Markdown</button>
+        <button class="ghost" id="dlJson" type="button">Export JSON</button>
+      </div>
+      <div class="shots" id="shotList"></div>
+    </section>
+  </div>
+
+  <footer>
+    <span>MIT Open Source · <a href="https://github.com/codeaustral-oss/ai-video-prompt-director">GitHub Repo</a></span>
+    <span>Render product &amp; brand videos live at <a href="https://kublaro.com/">Kublaro</a> · Built by <a href="https://codeaustral.com/">CodeAustral</a></span>
+  </footer>
+</main>
+<script type="module">
+import { compileShotPrompt, buildStoryboard } from "./calc.mjs";
+const $ = (id) => document.getElementById(id);
+const storyboard = [];
+function currentShot() {
+  return {
+    model: $("model").value, aspect: $("aspect").value, shotType: $("shotType").value,
+    cameraMove: $("cameraMove").value, lens: $("lens").value, durationSec: Number($("durationSec").value),
+    subject: $("subject").value, action: $("action").value, lighting: $("lighting").value, audio: $("audio").value
+  };
+}
+function render() {
+  const c = compileShotPrompt(currentShot());
+  $("metaInfo").textContent = `${c.clampedDurationSec}s · ${c.aspect} · ~${c.estimatedTokens} tokens`;
+  $("compiledOut").textContent = c.prompt;
+  const sb = buildStoryboard(storyboard.length ? storyboard : [currentShot()]);
+  $("shotList").innerHTML = storyboard.map((s, i) => `<div class="shot"><strong>Shot ${i+1}</strong> (${s.durationSec}s · ${s.model}): ${s.subject}</div>`).join("");
+}
+for (const id of ["model","aspect","shotType","cameraMove","lens","durationSec","subject","action","lighting","audio"]) $(id).addEventListener("input", render);
+$("addShot").addEventListener("click", () => { storyboard.push(currentShot()); render(); });
+$("copyPrompt").addEventListener("click", () => navigator.clipboard?.writeText($("compiledOut").textContent));
+$("copyMd").addEventListener("click", () => navigator.clipboard?.writeText(buildStoryboard(storyboard.length ? storyboard : [currentShot()]).markdown));
+$("dlJson").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(buildStoryboard(storyboard.length ? storyboard : [currentShot()]), null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "storyboard.json" }); a.click();
+});
+render();
+</script>
+</body>
+</html>
